@@ -1,0 +1,106 @@
+.about-intro {
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.about-intro p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.approach-section {
+  margin-bottom: 4rem;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.approach-item {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  border-top: 4px solid #4a90e2;
+}
+
+.approach-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.approach-item h3 {
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+}
+
+.approach-item p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.leadership-section {
+  margin-bottom: 4rem;
+}
+
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.leader-card {
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.leader-avatar {
+  width: 80px;
+  height: 80px;
+  background: #4a90e2;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto 1rem;
+}
+
+.leader-card h3 {
+  color: #1a1a2e;
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.leader-card p {
+  color: #4a90e2;
+  font-weight: 500;
+}
+
+.leadership-note {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
