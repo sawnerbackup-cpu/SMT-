@@ -1,16 +1,25 @@
-import { useState, useEffect } from 'react'
-import axios from 'axios'
 import { Link } from 'react-router-dom'
 import './page.css'
 import './Services.css'
 
+const services = {
+  consultancy: [
+    'Feasibility Studies & DPR Preparation',
+    'Technology Selection (SBR, MBBR, ASP, etc.)',
+    'Hydraulic & Process Design',
+    'Government Approvals & Compliance Support',
+    'Tender Documentation & BOQ Preparation',
+  ],
+  turnkey: [
+    'Civil + Mechanical + Electrical + Instrumentation Works',
+    'End-to-End Project Management',
+    'Installation & Commissioning',
+    'Trial Runs & Performance Testing',
+    'Operator Training & Handover',
+  ],
+}
+
 function Services() {
-  const [services, setServices] = useState({ consultancy: [], turnkey: [] })
-
-  useEffect(() => {
-    axios.get('/api/services').then(res => setServices(res.data)).catch(console.error)
-  }, [])
-
   return (
     <div className="page">
       <div className="page-hero">
