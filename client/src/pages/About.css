@@ -1,100 +1,168 @@
 .about-intro {
-  max-width: 900px;
-  margin: 0 auto 4rem;
+  max-width: 860px;
+  margin: 0 auto 5rem;
   text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
 }
 
 .about-intro p {
-  font-size: 1.1rem;
-  color: #555;
+  font-size: 1.05rem;
+  color: #475569;
   margin-bottom: 1rem;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
-.approach-section {
-  margin-bottom: 4rem;
-}
+.about-intro p:last-child { margin-bottom: 0; }
+
+.approach-section { margin-bottom: 5rem; }
 
 .approach-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+
+.approach-grid::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: calc(16.66% + 1rem);
+  right: calc(16.66% + 1rem);
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 0;
 }
 
 .approach-item {
-  background: #f8f9fa;
-  padding: 2rem;
-  border-radius: 10px;
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 14px;
   text-align: center;
-  border-top: 4px solid #4a90e2;
+  border: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.approach-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  border-color: var(--primary-light);
+}
+
+.approach-step {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+  background: rgba(37,99,235,0.08);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
 .approach-icon {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   display: block;
   margin-bottom: 1rem;
 }
 
 .approach-item h3 {
-  color: #1a1a2e;
-  margin-bottom: 0.5rem;
+  color: var(--dark);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
 }
 
 .approach-item p {
-  color: #666;
-  font-size: 0.95rem;
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 
-.leadership-section {
-  margin-bottom: 4rem;
-}
+.leadership-section { margin-bottom: 4rem; }
 
 .leaders-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin-bottom: 2rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .leader-card {
   background: #fff;
   padding: 2.5rem 2rem;
-  border-radius: 10px;
+  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.leader-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
 }
 
 .leader-avatar {
   width: 80px;
   height: 80px;
-  background: #4a90e2;
   color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin: 0 auto 1rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 auto 1.2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
 .leader-card h3 {
-  color: #1a1a2e;
-  font-size: 1.3rem;
+  color: var(--dark);
+  font-size: 1.2rem;
+  font-weight: 700;
   margin-bottom: 0.3rem;
 }
 
-.leader-card p {
-  color: #4a90e2;
-  font-weight: 500;
+.leader-card > p {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.leader-divider {
+  width: 40px;
+  height: 2px;
+  background: var(--border);
+  margin: 1rem auto;
+}
+
+.leader-tag {
+  background: rgba(37,99,235,0.08);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
 .leadership-note {
   text-align: center;
   font-style: italic;
-  color: #666;
-  max-width: 700px;
-  margin: 0 auto;
+  color: #64748b;
+  max-width: 680px;
+  margin: 2rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .about-cta {
@@ -102,5 +170,11 @@
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .approach-grid::before { display: none; }
+  .about-intro { padding: 2rem 1.5rem; }
 }

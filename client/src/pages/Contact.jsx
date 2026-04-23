@@ -28,6 +28,7 @@ function Contact() {
     <div className="page">
       <div className="page-hero">
         <div className="container">
+          <span className="section-label">Reach Out</span>
           <h1>Contact Us</h1>
           <p>Let's build efficient and compliant STP solutions together</p>
         </div>
@@ -38,79 +39,44 @@ function Contact() {
           <div className="contact-layout">
             <div className="contact-info">
               <h2>Get in Touch</h2>
-              <div className="info-item">
-                <span className="info-icon">📍</span>
-                <div>
-                  <strong>Office Location</strong>
-                  <p>(Add your office address)</p>
+              {[
+                { icon: '📍', label: 'Office Location', value: '(Add your office address)' },
+                { icon: '📞', label: 'Phone', value: '(Add number)' },
+                { icon: '📧', label: 'Email', value: '(Add email)' },
+              ].map(({ icon, label, value }) => (
+                <div className="info-item" key={label}>
+                  <span className="info-icon">{icon}</span>
+                  <div>
+                    <strong>{label}</strong>
+                    <p>{value}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="info-item">
-                <span className="info-icon">📞</span>
-                <div>
-                  <strong>Phone</strong>
-                  <p>(Add number)</p>
-                </div>
-              </div>
-              <div className="info-item">
-                <span className="info-icon">📧</span>
-                <div>
-                  <strong>Email</strong>
-                  <p>(Add email)</p>
-                </div>
-              </div>
+              ))}
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
               <h2>Send a Message</h2>
-              {status && (
-                <div className={`form-status ${status.type}`}>{status.message}</div>
-              )}
-              <div className="form-group">
-                <label>Name *</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Your full name"
-                  required
-                />
+              {status && <div className={`form-status ${status.type}`}>{status.message}</div>}
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Name *</label>
+                  <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="Your full name" required />
+                </div>
+                <div className="form-group">
+                  <label>Phone</label>
+                  <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Your phone number" />
+                </div>
               </div>
               <div className="form-group">
                 <label>Email *</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="your@email.com"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>Phone</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="Your phone number"
-                />
+                <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="your@email.com" required />
               </div>
               <div className="form-group">
                 <label>Message *</label>
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Describe your project or requirement..."
-                  rows={5}
-                  required
-                />
+                <textarea name="message" value={form.message} onChange={handleChange} placeholder="Describe your project or requirement..." rows={5} required />
               </div>
-              <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Sending...' : 'Send Message'}
+              <button type="submit" className="btn btn-primary" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
+                {loading ? 'Sending...' : 'Send Message →'}
               </button>
             </form>
           </div>

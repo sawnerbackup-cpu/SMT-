@@ -19,13 +19,13 @@ const technologies = [
     name: 'ASP (Activated Sludge Process)',
     icon: '⚗️',
     description: 'A conventional biological treatment process using aeration and microbial activity to break down organic matter in wastewater.',
-    advantages: ['Well-established technology', 'Cost-effective', 'Suitable for large capacities', 'Reliable performance'],
+    advantages: ['Well-established', 'Cost-effective', 'Large capacities', 'Reliable performance'],
   },
   {
     name: 'Hybrid Systems',
     icon: '🔗',
     description: 'Combines multiple treatment technologies to achieve superior performance, tailored to specific site conditions and effluent requirements.',
-    advantages: ['Customized solutions', 'Best of multiple technologies', 'Optimized for site conditions', 'Future-proof design'],
+    advantages: ['Customized solutions', 'Multi-tech benefits', 'Site-optimized', 'Future-proof design'],
   },
 ]
 
@@ -34,6 +34,7 @@ function Technologies() {
     <div className="page">
       <div className="page-hero">
         <div className="container">
+          <span className="section-label">Our Expertise</span>
           <h1>Technologies We Work With</h1>
           <p>Modern, proven treatment technologies for optimal STP performance</p>
         </div>
@@ -45,7 +46,7 @@ function Technologies() {
             {technologies.map((tech, i) => (
               <div key={i} className="tech-card">
                 <div className="tech-header">
-                  <span className="tech-icon">{tech.icon}</span>
+                  <div className="tech-icon">{tech.icon}</div>
                   <h3>{tech.name}</h3>
                 </div>
                 <p className="tech-description">{tech.description}</p>
@@ -57,7 +58,7 @@ function Technologies() {
           </div>
 
           <div className="tech-cta">
-            <Link to="/contact" className="btn btn-primary">Discuss Technology Options</Link>
+            <Link to="/contact" className="btn btn-primary">Discuss Technology Options →</Link>
             <Link to="/services" className="btn btn-secondary">View Services</Link>
           </div>
         </div>
