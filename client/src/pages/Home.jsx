@@ -36,9 +36,17 @@ function StatCard({ value, suffix, label, animate }) {
   )
 }
 
+const heroImages = [
+  'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80',
+  'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80',
+  'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1600&q=80',
+  'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80',
+]
+
 function Home() {
   const statsRef = useRef(null)
   const [statsVisible, setStatsVisible] = useState(false)
+  const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -49,15 +57,27 @@ function Home() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide(prev => (prev + 1) % heroImages.length)
+    }, 3500)
+    return () => clearInterval(timer)
+  }, [])
+
   return (
     <div className="page">
       {/* Hero */}
       <section className="hero">
-        <div className="hero-bg-shapes">
-          <div className="shape shape-1" />
-          <div className="shape shape-2" />
-        </div>
-        <div className="container">
+        {/* Slideshow images */}
+        {heroImages.map((img, i) => (
+          <div
+            key={i}
+            className={`hero-slide ${i === currentSlide ? 'active' : ''}`}
+            style={{ backgroundImage: `url(${img})` }}
+          />
+        ))}
+        <div className="hero-overlay" />
+        <div className="container hero-content">
           <div className="hero-badge">🌊 Trusted STP Specialists</div>
           <h1>End-to-End Sewage<br /><span>Treatment Plant Solutions</span></h1>
           <p className="hero-sub">From Concept to Commissioning · 0.5 MLD to 10 MLD</p>
@@ -69,6 +89,16 @@ function Home() {
             <Link to="/contact" className="btn btn-primary">Get a Consultation →</Link>
             <Link to="/projects" className="btn btn-white">View Our Projects</Link>
           </div>
+        </div>
+        {/* Slide dots */}
+        <div className="hero-dots">
+          {heroImages.map((_, i) => (
+            <button
+              key={i}
+              className={`hero-dot ${i === currentSlide ? 'active' : ''}`}
+              onClick={() => setCurrentSlide(i)}
+            />
+          ))}
         </div>
       </section>
 
